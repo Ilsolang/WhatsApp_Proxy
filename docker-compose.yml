@@ -1,0 +1,20 @@
+services:
+  # --- WhatsApp Proxy (Official Meta) ---
+  whatsapp-proxy:
+    build: ./whatsapp/proxy
+    container_name: whatsapp_proxy_official
+    restart: always
+    environment:
+      - PROXY_IP=YOUR_IP_HERE
+    ports:
+      - "80:80"
+      - "443:443"
+      - "5222:5222"
+      - "587:587"
+      - "8080:8080"
+      - "8443:8443"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
